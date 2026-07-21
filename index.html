@@ -1,46 +1,323 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>better sitting position😘🥰</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: ##564d4d;
-            padding: 20px;
-        }
-        .video-title {
-            font-size: 1.7em;
-            font-weight: bold;
-            margin-bottom: 18px;
-            letter-spacing: 1px;
-        }
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        video {
-            width: 100%;
-            max-width: 100%;
-            border-radius: 10px;
-            display: block;
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videy – Pemutar Video Sederhana</title>
+  <link rel="icon" type="image/x-icon" href="https://videy.co/favicon.ico" />
+  
+  <!-- Fix Google Fonts Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET & BASE */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      background: #ffffff;
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .main-header {
+      width: 100%;
+      border-bottom: 1px solid #e5e7eb;
+      background: #ffffff;
+    }
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #111111;
+      text-decoration: none;
+    }
+    .header-upload {
+      padding: 8px 20px;
+      background: #000000;
+      color: white;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .header-upload:hover { background: #222222; }
+
+    /* MAIN CONTENT */
+    .page-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px;
+    }
+    .video-player-wrap {
+      width: 100%;
+      padding: 24px 0;
+      display: flex;
+      justify-content: center;
+    }
+    .video-box {
+      position: relative;
+      width: 860px;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+    }
+    .video-error-msg {
+      color: #9ca3af;
+      font-size: 14px;
+      text-align: center;
+      padding: 20px;
+      position: absolute;
+    }
+
+    /* ACTIONS */
+    .video-actions {
+      margin-bottom: 32px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .share-btn {
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .share-btn:hover { background: #e5e7eb; }
+    .download-btn {
+      background: #10b981;
+      color: white;
+      display: none; /* Muncul otomatis jika video valid */
+    }
+    .download-btn:hover { background: #059669; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px 16px;
+      color: #6b7280;
+      font-size: 13px;
+      border-top: 1px solid #e5e7eb;
+      margin-top: auto;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 12px;
+    }
+    .footer-link {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: #111827; }
+
+    @media (max-width: 768px) {
+      .video-box { border-radius: 12px; }
+      .header-title { font-size: 22px; }
+      .header-upload { padding: 8px 16px; font-size: 13px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="video-title">VIDEO IN COMMENTSspan aria-label="smile" role="img"></span></div>
-    <div class="video-wrapper">
-        <div class="ad-banner-inside" id="ad-inside-video"></div>
-        <video controls poster="https://cdn.videy.co/OjuZIpgX1.mp4">
-            <source src="https://cdn.videy.co/OjuZIpgX1.mp4" type="video/mp4">
-        </video>
+
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="header-title">videy</a>
+      <a href="#" class="header-upload">Upload Video</a>
     </div>
-<script async="async" data-cfasync="false" src="https://hypothesisgarden.com/c41a23ff90a4cb9a439bd54b5d951bc3/invoke.js"></script>
-<div id="container-c41a23ff90a4cb9a439bd54b5d951bc3"></div>
+  </header>
+
+  <!-- Script Ads/Invocations -->
+  <script async="async" data-cfasync="false" src="https://hypothesisgarden.com/a227b60d1b3b2189655acfefd864f0ab/invoke.js"></script>
+  <div id="container-a227b60d1b3b2189655acfefd864f0ab"></div>
+
+  <main class="page-content">
+    <div class="video-player-wrap">
+      <div class="video-box" id="videoContainer">
+        <video
+          id="video"
+          controls
+          playsinline
+          webkit-playsinline
+          controlsList="nodownload"
+        ></video>
+      </div>
+    </div>
+    
+    <div class="video-actions">
+      <button class="btn share-btn" id="shareBtn">🔗 Bagikan Tautan</button>
+      <a href="#" class="btn download-btn" id="downloadBtn" target="_blank" rel="noopener noreferrer" download>📥 Unduh Video</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#" class="footer-link">Terms of Service</a>
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <a href="#" class="footer-link">Report Abuse</a>
+    </div>
+    <div>© 2026 Videy – Simple & Free Video Hosting</div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawId = params.get("id") || "";
+    
+    // Keamanan: Validasi sanitasi ID Video (Hanya karakter alfanumerik & hyphen/underscore)
+    const VIDEO_ID = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
+
+    const video = document.getElementById("video");
+    const videoContainer = document.getElementById("videoContainer");
+    const shareBtn = document.getElementById("shareBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const baseUrl = "https://cdn2.videy.co/";
+
+    // Fungsi menampilkan error tanpa duplikasi elemen
+    function showError(message) {
+      video.style.display = "none";
+      
+      const existingError = videoContainer.querySelector(".video-error-msg");
+      if (existingError) {
+        existingError.remove();
+      }
+
+      const errorDiv = document.createElement("div");
+      errorDiv.className = "video-error-msg";
+      errorDiv.textContent = message; // Keamanan: Gunakan textContent bukan innerHTML
+      videoContainer.appendChild(errorDiv);
+    }
+
+    // Fungsi memuat video
+    function loadVideo(extension = ".mp4") {
+      if (!VIDEO_ID) {
+        showError("ID video tidak ditemukan. Gunakan format URL: ?id=KODE_VIDEO");
+        return;
+      }
+      const source = baseUrl + VIDEO_ID + extension;
+      video.src = source;
+      video.load();
+    }
+
+    // Inisialisasi video jika ID valid tersedia
+    if (VIDEO_ID) {
+      loadVideo(".mp4");
+
+      // Ketika video berhasil dimuat dan siap diputar
+      video.onloadedmetadata = () => {
+        downloadBtn.href = video.src;
+        downloadBtn.style.display = "inline-flex";
+      };
+
+      // Mekanisme fallback jika .mp4 gagal, coba ekstensi .mov
+      video.onerror = () => {
+        if (!video.dataset.triedFallback) {
+          video.dataset.triedFallback = "true";
+          loadVideo(".mov");
+        } else {
+          showError("Video tidak ditemukan atau format tidak didukung.");
+          downloadBtn.style.display = "none";
+        }
+      };
+    } else {
+      showError("Silakan masukkan ID Video yang valid pada parameter URL.");
+    }
+
+    // Logika Tombol Bagikan dengan Safe Fallback (Kompatibel HTTP & HTTPS)
+    shareBtn.addEventListener("click", () => {
+      const urlToCopy = window.location.href;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(urlToCopy)
+          .then(showCopySuccess)
+          .catch(() => fallbackCopyText(urlToCopy));
+      } else {
+        fallbackCopyText(urlToCopy);
+      }
+    });
+
+    function showCopySuccess() {
+      shareBtn.innerText = "✅ Tautan Disalin!";
+      setTimeout(() => { shareBtn.innerText = "🔗 Bagikan Tautan"; }, 2000);
+    }
+
+    function fallbackCopyText(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) showCopySuccess();
+        else alert("Gagal menyalin tautan.");
+      } catch (err) {
+        alert("Gagal menyalin tautan otomatis.");
+      }
+      document.body.removeChild(textArea);
+    }
+  </script>
+
+  <!-- Histats.com START -->
+  <script type="text/javascript">
+    var _Hasync= _Hasync|| [];
+    _Hasync.push(['Histats.start', '1,5009868,4,0,0,0,00010000']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+      var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+      hs.src = ('//s10.histats.com/js15_as.js');
+      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+    })();
+  </script>
+  <noscript>
+    <a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?5009868&101" alt="" border="0"></a>
+  </noscript>
+  <!-- Histats.com END -->
+
 </body>
 </html>
-
