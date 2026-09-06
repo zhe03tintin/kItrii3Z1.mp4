@@ -1,323 +1,174 @@
+
 <!DOCTYPE html>
-<html lang="id">
+<html dir='ltr' lang='id' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Videy – Pemutar Video Sederhana</title>
-  <link rel="icon" type="image/x-icon" href="https://videy.co/favicon.ico" />
-  
-  <!-- Fix Google Fonts Import -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title>MS HANA: 𝐂𝐨𝐨𝐤𝐢𝐧𝐠 𝐰𝐢𝐭𝐡 𝐰𝐡𝐨𝐨𝐨 🤔</title>
+<meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
+<!-- Chrome, Firefox OS and Opera -->
+<meta content='' name='theme-color'/>
+<!-- Windows Phone -->
+<meta content='' name='msapplication-navbutton-color'/>
+<meta content='blogger' name='generator'/>
+<link href='https://mshanaxxx.blogspot.com/favicon.ico' rel='icon' type='image/x-icon'/>
+<link href='https://mshanaxxx.blogspot.com/2026/09/blog-post.html' rel='canonical'/>
+<link rel="alternate" type="application/atom+xml" title="MS HANA - Atom" href="https://mshanaxxx.blogspot.com/feeds/posts/default" />
+<link rel="alternate" type="application/rss+xml" title="MS HANA - RSS" href="https://mshanaxxx.blogspot.com/feeds/posts/default?alt=rss" />
+<link rel="service.post" type="application/atom+xml" title="MS HANA - Atom" href="https://www.blogger.com/feeds/8981281446257823277/posts/default" />
 
-  <style>
-    /* RESET & BASE */
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      font-family: 'Inter', system-ui, Arial, sans-serif;
-      background: #ffffff;
-      color: #111111;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
+<link rel="alternate" type="application/atom+xml" title="MS HANA - Atom" href="https://mshanaxxx.blogspot.com/feeds/1901595017914134124/comments/default" />
+<!--Can't find substitution for tag [blog.ieCssRetrofitLinks]-->
+<link href='https://cdn.aceimg.com/f3598256e.jpg?raw=true' rel='image_src'/>
+<meta content='https://mshanaxxx.blogspot.com/2026/09/blog-post.html' property='og:url'/>
+<meta content='𝐂𝐨𝐨𝐤𝐢𝐧𝐠 𝐰𝐢𝐭𝐡 𝐰𝐡𝐨𝐨𝐨 🤔' property='og:title'/>
+<meta content='            &gt;𝐂𝐨𝐧𝐭𝐞𝐧𝐭 𝙋𝙡𝙖𝙮 𝙑𝙡𝘿 𝙃𝙚𝙧𝙚                                     Browser Anda tidak mendukung video HTML5.        ' property='og:description'/>
+<meta content='https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_tAmjKWWD2srKRf_UI0wmwe8xdc7RQQr1j8lq7NV6q6uoje0cyRzatrCFHHQPlsy-Zod_QvbnIAka1eM_tGNSBHR2cbw4TySef9wIpAq9nP=w1200-h630-p-k-no-nu' property='og:image'/>
+<style>
+    body { font-family: 'Roboto', sans-serif; background: #f4f4f4; color: #333; margin: 0; padding: 0; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    header { background: #fff; padding: 20px 0; text-align: center; border-bottom: 1px solid #ddd; }
+    
+    /* Navigasi Menu */
+    nav { background: #fff; text-align: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav ul li { display: inline-block; margin: 0 15px; }
+    nav ul li a { text-decoration: none; color: #333; font-weight: 500; font-size: 15px; }
+    nav ul li a:hover { color: #007bff; }
 
-    /* HEADER */
-    .main-header {
-      width: 100%;
-      border-bottom: 1px solid #e5e7eb;
-      background: #ffffff;
-    }
-    .header-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .header-title {
-      font-size: 26px;
-      font-weight: 700;
-      color: #111111;
-      text-decoration: none;
-    }
-    .header-upload {
-      padding: 8px 20px;
-      background: #000000;
-      color: white;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .header-upload:hover { background: #222222; }
-
-    /* MAIN CONTENT */
-    .page-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 16px;
-    }
-    .video-player-wrap {
-      width: 100%;
-      padding: 24px 0;
-      display: flex;
-      justify-content: center;
-    }
-    .video-box {
-      position: relative;
-      width: 860px;
-      max-width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000000;
-    }
-    .video-error-msg {
-      color: #9ca3af;
-      font-size: 14px;
-      text-align: center;
-      padding: 20px;
-      position: absolute;
-    }
-
-    /* ACTIONS */
-    .video-actions {
-      margin-bottom: 32px;
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 24px;
-      font-weight: 600;
-      font-size: 14px;
-      border-radius: 9999px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .share-btn {
-      background: #f3f4f6;
-      color: #111827;
-    }
-    .share-btn:hover { background: #e5e7eb; }
-    .download-btn {
-      background: #10b981;
-      color: white;
-      display: none; /* Muncul otomatis jika video valid */
-    }
-    .download-btn:hover { background: #059669; }
-
-    /* FOOTER */
-    footer {
-      text-align: center;
-      padding: 32px 16px;
-      color: #6b7280;
-      font-size: 13px;
-      border-top: 1px solid #e5e7eb;
-      margin-top: auto;
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-bottom: 12px;
-    }
-    .footer-link {
-      color: #9ca3af;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-link:hover { color: #111827; }
-
-    @media (max-width: 768px) {
-      .video-box { border-radius: 12px; }
-      .header-title { font-size: 22px; }
-      .header-upload { padding: 8px 16px; font-size: 13px; }
-    }
+    .post { background: #fff; margin-bottom: 20px; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .post-title a { color: #2c3e50; text-decoration: none; font-size: 24px; font-weight: 700; }
+    .post-body { line-height: 1.6; margin-top: 15px; }
+    
+    /* Navigasi Halaman (Pager) */
+    .blog-pager { text-align: center; margin: 30px 0; overflow: hidden; }
+    .blog-pager a { background: #fff; padding: 10px 20px; border-radius: 5px; color: #333; text-decoration: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: 0.3s; }
+    .blog-pager a:hover { background: #007bff; color: #fff; }
+    .blog-pager-older-link { float: right; }
+    .blog-pager-newer-link { float: left; }
+    
+    .footer { text-align: center; padding: 20px; font-size: 14px; color: #888; }
   </style>
+<style id='page-skin-1' type='text/css'><!--
+/* Variabel Blogger */ 
+--></style>
+<link href='https://www.blogger.com/dyn-css/authorization.css?targetBlogID=8981281446257823277&amp;zx=54cedcf0-1303-4bee-b411-2aed080fec92' media='none' onload='if(media!=&#39;all&#39;)media=&#39;all&#39;' rel='stylesheet'/><noscript><link href='https://www.blogger.com/dyn-css/authorization.css?targetBlogID=8981281446257823277&amp;zx=54cedcf0-1303-4bee-b411-2aed080fec92' rel='stylesheet'/></noscript>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
 </head>
 <body>
-
-  <header class="main-header">
-    <div class="header-container">
-      <a href="#" class="header-title">videy</a>
-      <a href="#" class="header-upload">Upload Video</a>
-    </div>
-  </header>
-
-  <!-- Script Ads/Invocations -->
-  <script async="async" data-cfasync="false" src="https://hypothesisgarden.com/a227b60d1b3b2189655acfefd864f0ab/invoke.js"></script>
-  <div id="container-a227b60d1b3b2189655acfefd864f0ab"></div>
-
-  <main class="page-content">
-    <div class="video-player-wrap">
-      <div class="video-box" id="videoContainer">
-        <video
-          id="video"
-          controls
-          playsinline
-          webkit-playsinline
-          controlsList="nodownload"
-        ></video>
-      </div>
-    </div>
-    
-    <div class="video-actions">
-      <button class="btn share-btn" id="shareBtn">🔗 Bagikan Tautan</button>
-      <a href="#" class="btn download-btn" id="downloadBtn" target="_blank" rel="noopener noreferrer" download>📥 Unduh Video</a>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-links">
-      <a href="#" class="footer-link">Terms of Service</a>
-      <a href="#" class="footer-link">Privacy Policy</a>
-      <a href="#" class="footer-link">Report Abuse</a>
-    </div>
-    <div>© 2026 Videy – Simple & Free Video Hosting</div>
-  </footer>
-
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const rawId = params.get("id") || "";
-    
-    // Keamanan: Validasi sanitasi ID Video (Hanya karakter alfanumerik & hyphen/underscore)
-    const VIDEO_ID = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
-
-    const video = document.getElementById("video");
-    const videoContainer = document.getElementById("videoContainer");
-    const shareBtn = document.getElementById("shareBtn");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const baseUrl = "https://cdn2.videy.co/";
-
-    // Fungsi menampilkan error tanpa duplikasi elemen
-    function showError(message) {
-      video.style.display = "none";
-      
-      const existingError = videoContainer.querySelector(".video-error-msg");
-      if (existingError) {
-        existingError.remove();
-      }
-
-      const errorDiv = document.createElement("div");
-      errorDiv.className = "video-error-msg";
-      errorDiv.textContent = message; // Keamanan: Gunakan textContent bukan innerHTML
-      videoContainer.appendChild(errorDiv);
-    }
-
-    // Fungsi memuat video
-    function loadVideo(extension = ".mp4") {
-      if (!VIDEO_ID) {
-        showError("ID video tidak ditemukan. Gunakan format URL: ?id=KODE_VIDEO");
-        return;
-      }
-      const source = baseUrl + VIDEO_ID + extension;
-      video.src = source;
-      video.load();
-    }
-
-    // Inisialisasi video jika ID valid tersedia
-    if (VIDEO_ID) {
-      loadVideo(".mp4");
-
-      // Ketika video berhasil dimuat dan siap diputar
-      video.onloadedmetadata = () => {
-        downloadBtn.href = video.src;
-        downloadBtn.style.display = "inline-flex";
-      };
-
-      // Mekanisme fallback jika .mp4 gagal, coba ekstensi .mov
-      video.onerror = () => {
-        if (!video.dataset.triedFallback) {
-          video.dataset.triedFallback = "true";
-          loadVideo(".mov");
-        } else {
-          showError("Video tidak ditemukan atau format tidak didukung.");
-          downloadBtn.style.display = "none";
+<header>
+<h1>MS HANA</h1>
+<p><!--Can't find substitution for tag [blog.description]--></p>
+</header>
+<!-- Fitur Menu Navigasi -->
+<nav>
+<ul>
+<li><a href='https://mshanaxxx.blogspot.com/?m=1'>Home</a></li>
+<li><a href='/p/about.html'>About</a></li>
+<li><a href='/p/contact.html'>Contact</a></li>
+</ul>
+</nav>
+<div class='container'>
+<div class='section' id='main'>
+<div class='widget HTML' data-version='2' id='HTML2'>
+<div class='widget-content'>
+<!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4573229,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4573229&amp;101" alt="" border="0" /></a></noscript>
+<!-- Histats.com  END  -->
+</div>
+</div><div class='widget Blog' data-version='2' id='Blog1'>
+<div class='post'>
+<h2 class='post-title'>
+<a href='https://mshanaxxx.blogspot.com/2026/09/blog-post.html?m=1'>𝐂𝐨𝐨𝐤𝐢𝐧𝐠 𝐰𝐢𝐭𝐡 𝐰𝐡𝐨𝐨𝐨 🤔</a>
+</h2>
+<div class='post-body'>
+<div class="separator" style="clear: both;"><a href="https://cdn.aceimg.com/f3598256e.jpg?raw=true" style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" data-original-height="1536" data-original-width="1026" height="320" src="https://cdn.aceimg.com/f3598256e.jpg?raw=true"/></a></div><!--DOCTYPE html-->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>>𝐂𝐨𝐧𝐭𝐞𝐧𝐭 𝙋𝙡𝙖𝙮 𝙑𝙡𝘿 𝙃𝙚𝙧𝙚</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: ##564d4d;
+            padding: 20px;
         }
-      };
-    } else {
-      showError("Silakan masukkan ID Video yang valid pada parameter URL.");
-    }
+        .video-title {
+            font-size: 1.7em;
+            font-weight: bold;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        video {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 10px;
+            display: block;
+        }
+        
+        }
+        @media (max-width: 400px) {
+            .ad-banner-inside {
+                width: 95vw;
+                height: 40px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+  <div class="video-container">
+    <video controls poster="" preload="metadata">
+      <!-- 🔽 Ganti link video di bawah ini dengan file milikmu -->
+      <source src="https://cdn.videy.co/VlxV1EJg1.mp4" type="video/mp4">
+      Browser Anda tidak mendukung video HTML5.
+    </video>
+  </div>
+</div>
+</div>
+<div class='blog-pager' id='blog-pager'>
+<a class='blog-pager-newer-link' href='https://mshanaxxx.blogspot.com/2026/09/beautiful-view-hit-watch.html?m=1' title='Postingan Lebih Baru'>&#171; Postingan Lebih Baru</a>
+<a class='blog-pager-older-link' href='https://mshanaxxx.blogspot.com/2026/08/play-v1d-full.html?m=1' title='Postingan Lama'>Postingan Lama &#187;</a>
+</div>
+</div></div>
+</div>
 
-    // Logika Tombol Bagikan dengan Safe Fallback (Kompatibel HTTP & HTTPS)
-    shareBtn.addEventListener("click", () => {
-      const urlToCopy = window.location.href;
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(urlToCopy)
-          .then(showCopySuccess)
-          .catch(() => fallbackCopyText(urlToCopy));
-      } else {
-        fallbackCopyText(urlToCopy);
-      }
-    });
-
-    function showCopySuccess() {
-      shareBtn.innerText = "✅ Tautan Disalin!";
-      setTimeout(() => { shareBtn.innerText = "🔗 Bagikan Tautan"; }, 2000);
-    }
-
-    function fallbackCopyText(text) {
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed";
-      textArea.style.opacity = "0";
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-
-      try {
-        const successful = document.execCommand('copy');
-        if (successful) showCopySuccess();
-        else alert("Gagal menyalin tautan.");
-      } catch (err) {
-        alert("Gagal menyalin tautan otomatis.");
-      }
-      document.body.removeChild(textArea);
-    }
-  </script>
-
-  <!-- Histats.com START -->
-  <script type="text/javascript">
-    var _Hasync= _Hasync|| [];
-    _Hasync.push(['Histats.start', '1,5009868,4,0,0,0,00010000']);
-    _Hasync.push(['Histats.fasi', '1']);
-    _Hasync.push(['Histats.track_hits', '']);
-    (function() {
-      var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
-      hs.src = ('//s10.histats.com/js15_as.js');
-      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
-    })();
-  </script>
-  <noscript>
-    <a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?5009868&101" alt="" border="0"></a>
-  </noscript>
-  <!-- Histats.com END -->
-
+<script type="text/javascript" src="https://www.blogger.com/static/v1/widgets/3116488908-widgets.js"></script>
+<script type='text/javascript'>
+window['__wavt'] = 'AAPvtVlT-kAbpBPKq8E8CTsU0ens:1788721332415';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d8981281446257823277','//mshanaxxx.blogspot.com/2026/09/blog-post.html?m\x3d1','8981281446257823277');
+_WidgetManager._SetDataContext([{'name': 'blog', 'data': {'blogId': '8981281446257823277', 'title': 'MS HANA', 'url': 'https://mshanaxxx.blogspot.com/2026/09/blog-post.html?m\x3d1', 'canonicalUrl': 'https://mshanaxxx.blogspot.com/2026/09/blog-post.html', 'homepageUrl': 'https://mshanaxxx.blogspot.com/?m\x3d1', 'searchUrl': 'https://mshanaxxx.blogspot.com/search', 'canonicalHomepageUrl': 'https://mshanaxxx.blogspot.com/', 'blogspotFaviconUrl': 'https://mshanaxxx.blogspot.com/favicon.ico', 'bloggerUrl': 'https://www.blogger.com', 'hasCustomDomain': false, 'httpsEnabled': true, 'enabledCommentProfileImages': true, 'gPlusViewType': 'FILTERED_POSTMOD', 'adultContent': false, 'analyticsAccountNumber': '', 'encoding': 'UTF-8', 'locale': 'id', 'localeUnderscoreDelimited': 'id', 'languageDirection': 'ltr', 'isPrivate': false, 'isMobile': true, 'isMobileRequest': true, 'mobileClass': ' mobile', 'isPrivateBlog': false, 'isDynamicViewsAvailable': true, 'feedLinks': '\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22MS HANA - Atom\x22 href\x3d\x22https://mshanaxxx.blogspot.com/feeds/posts/default\x22 /\x3e\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/rss+xml\x22 title\x3d\x22MS HANA - RSS\x22 href\x3d\x22https://mshanaxxx.blogspot.com/feeds/posts/default?alt\x3drss\x22 /\x3e\n\x3clink rel\x3d\x22service.post\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22MS HANA - Atom\x22 href\x3d\x22https://www.blogger.com/feeds/8981281446257823277/posts/default\x22 /\x3e\n\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22MS HANA - Atom\x22 href\x3d\x22https://mshanaxxx.blogspot.com/feeds/1901595017914134124/comments/default\x22 /\x3e\n', 'meTag': '', 'adsenseHostId': 'ca-host-pub-1556223355139109', 'adsenseHasAds': false, 'adsenseAutoAds': false, 'boqCommentIframeForm': true, 'loginRedirectParam': '', 'view': '', 'dynamicViewsCommentsSrc': '//www.blogblog.com/dynamicviews/4224c15c4e7c9321/js/comments.js', 'dynamicViewsScriptSrc': '//www.blogblog.com/dynamicviews/0dc6a032bfda317b', 'plusOneApiSrc': 'https://apis.google.com/js/platform.js', 'disableGComments': true, 'interstitialAccepted': false, 'sharing': {'platforms': [{'name': 'Dapatkan link', 'key': 'link', 'shareMessage': 'Dapatkan link', 'target': ''}, {'name': 'Facebook', 'key': 'facebook', 'shareMessage': 'Bagikan ke Facebook', 'target': 'facebook'}, {'name': 'BlogThis!', 'key': 'blogThis', 'shareMessage': 'BlogThis!', 'target': 'blog'}, {'name': 'X', 'key': 'twitter', 'shareMessage': 'Bagikan ke X', 'target': 'twitter'}, {'name': 'Pinterest', 'key': 'pinterest', 'shareMessage': 'Bagikan ke Pinterest', 'target': 'pinterest'}, {'name': 'Email', 'key': 'email', 'shareMessage': 'Email', 'target': 'email'}], 'disableGooglePlus': true, 'googlePlusShareButtonWidth': 0, 'googlePlusBootstrap': '\x3cscript type\x3d\x22text/javascript\x22\x3ewindow.___gcfg \x3d {\x27lang\x27: \x27id\x27};\x3c/script\x3e'}, 'hasCustomJumpLinkMessage': true, 'jumpLinkMessage': 'Read more \xbb', 'pageType': 'item', 'postId': '1901595017914134124', 'postImageUrl': 'https://cdn.aceimg.com/f3598256e.jpg?raw\x3dtrue', 'pageName': '\ud835\udc02\ud835\udc28\ud835\udc28\ud835\udc24\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc30\ud835\udc22\ud835\udc2d\ud835\udc21 \ud835\udc30\ud835\udc21\ud835\udc28\ud835\udc28\ud835\udc28 \ud83e\udd14', 'pageTitle': 'MS HANA: \ud835\udc02\ud835\udc28\ud835\udc28\ud835\udc24\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc30\ud835\udc22\ud835\udc2d\ud835\udc21 \ud835\udc30\ud835\udc21\ud835\udc28\ud835\udc28\ud835\udc28 \ud83e\udd14'}}, {'name': 'features', 'data': {}}, {'name': 'messages', 'data': {'edit': 'Edit', 'linkCopiedToClipboard': 'Tautan disalin ke papan klip!', 'ok': 'Oke', 'postLink': 'Tautan Pos'}}, {'name': 'template', 'data': {'name': 'custom', 'localizedName': 'Khusus', 'isResponsive': true, 'isAlternateRendering': false, 'isCustom': true}}, {'name': 'view', 'data': {'classic': {'name': 'classic', 'url': '?view\x3dclassic'}, 'flipcard': {'name': 'flipcard', 'url': '?view\x3dflipcard'}, 'magazine': {'name': 'magazine', 'url': '?view\x3dmagazine'}, 'mosaic': {'name': 'mosaic', 'url': '?view\x3dmosaic'}, 'sidebar': {'name': 'sidebar', 'url': '?view\x3dsidebar'}, 'snapshot': {'name': 'snapshot', 'url': '?view\x3dsnapshot'}, 'timeslide': {'name': 'timeslide', 'url': '?view\x3dtimeslide'}, 'isMobile': false, 'title': '\ud835\udc02\ud835\udc28\ud835\udc28\ud835\udc24\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc30\ud835\udc22\ud835\udc2d\ud835\udc21 \ud835\udc30\ud835\udc21\ud835\udc28\ud835\udc28\ud835\udc28 \ud83e\udd14', 'description': '            \x3e\ud835\udc02\ud835\udc28\ud835\udc27\ud835\udc2d\ud835\udc1e\ud835\udc27\ud835\udc2d \ud835\ude4b\ud835\ude61\ud835\ude56\ud835\ude6e \ud835\ude51\ud835\ude61\ud835\ude3f \ud835\ude43\ud835\ude5a\ud835\ude67\ud835\ude5a                                     Browser Anda tidak mendukung video HTML5.        ', 'featuredImage': 'https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_tAmjKWWD2srKRf_UI0wmwe8xdc7RQQr1j8lq7NV6q6uoje0cyRzatrCFHHQPlsy-Zod_QvbnIAka1eM_tGNSBHR2cbw4TySef9wIpAq9nP', 'url': 'https://mshanaxxx.blogspot.com/2026/09/blog-post.html?m\x3d1', 'type': 'item', 'isSingleItem': true, 'isMultipleItems': false, 'isError': false, 'isPage': false, 'isPost': true, 'isHomepage': false, 'isArchive': false, 'isLabelSearch': false, 'postId': 1901595017914134124}}, {'name': 'widgets', 'data': [{'title': '', 'type': 'HTML', 'sectionId': 'main', 'id': 'HTML2'}, {'title': 'Postingan Blog', 'type': 'Blog', 'sectionId': 'main', 'id': 'Blog1', 'posts': [{'id': '1901595017914134124', 'title': '\ud835\udc02\ud835\udc28\ud835\udc28\ud835\udc24\ud835\udc22\ud835\udc27\ud835\udc20 \ud835\udc30\ud835\udc22\ud835\udc2d\ud835\udc21 \ud835\udc30\ud835\udc21\ud835\udc28\ud835\udc28\ud835\udc28 \ud83e\udd14', 'featuredImage': 'https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_tAmjKWWD2srKRf_UI0wmwe8xdc7RQQr1j8lq7NV6q6uoje0cyRzatrCFHHQPlsy-Zod_QvbnIAka1eM_tGNSBHR2cbw4TySef9wIpAq9nP', 'showInlineAds': false}], 'headerByline': {'regionName': 'header1', 'items': [{'name': 'share', 'label': ''}]}, 'footerBylines': [], 'allBylineItems': [{'name': 'share', 'label': ''}]}]}]);
+_WidgetManager._RegisterWidget('_HTMLView', new _WidgetInfo('HTML2', 'main', document.getElementById('HTML2'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_BlogView', new _WidgetInfo('Blog1', 'main', document.getElementById('Blog1'), {'cmtInteractionsEnabled': false, 'lightboxEnabled': true, 'lightboxModuleUrl': 'https://www.blogger.com/static/v1/jsbin/321315994-lbx.js', 'lightboxCssUrl': 'https://www.blogger.com/static/v1/v-css/828616780-lightbox_bundle.css'}, 'displayModeFull'));
+</script>
+  
+  <!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4573229,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4573229&101" alt="" border="0"></a></noscript>
+<!-- Histats.com  END  -->  
 </body>
 </html>
